@@ -4,7 +4,7 @@ from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
-with open("laureates.csv", "r") as f:
+with open("Ex_Files/04_03_begin/laureates.csv", "r") as f:
     reader = csv.DictReader(f)
     laureates = list(reader)
 
@@ -22,8 +22,12 @@ def laureate_list():
     if not request.args.get("surname"):
         return jsonify(results)
 
-    # Your code here!
-    return "your code here!"
+    searchString = request.args.get('surname').lower().strip()
+    for laureate in laureates:
+        if searchString in laureate["surname"].lower():
+            results.append(laureate)
+
+    return jsonify(results)
 
 
 app.run(debug=True)
